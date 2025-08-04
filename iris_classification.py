@@ -96,3 +96,23 @@ plt.show()
 # Step 8: Save the Model
 with open("iris_model.pkl", "wb") as f:
     pickle.dump(model, f)
+    
+#  Real-Time Prediction via Console
+print("\n Real-Time Prediction")
+try:
+    sepal_length = float(input("Enter Sepal Length (cm): "))
+    sepal_width = float(input("Enter Sepal Width (cm): "))
+    petal_length = float(input("Enter Petal Length (cm): "))
+    petal_width = float(input("Enter Petal Width (cm): "))
+
+
+
+# Wrap input as a DataFrame with column names
+    user_input_df = pd.DataFrame([[sepal_length, sepal_width, petal_length, petal_width]],
+                             columns=['sepal_length', 'sepal_width', 'petal_length', 'petal_width'])
+
+    prediction = model.predict(user_input_df)[0]
+    print(f"\n Predicted Iris Species: {prediction}")
+
+except Exception as e:
+    print(f" Error: {e}")    
